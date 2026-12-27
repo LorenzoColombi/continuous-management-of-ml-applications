@@ -5,27 +5,23 @@ import gymnasium as gym
 import numpy as np
 from gymnasium import spaces
 
-from .windows import ProbeWindows, WIDTH
-
 TEST_COST = 0.01
 SWITCH_COST = 0.1
 
 
 class SwitchingEnv(gym.Env):
-    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST, observation="base"):
+    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST):
         super().__init__()
-        self.observation = observation
         self.source = source
         self.decay = decay
         self.test_cost = test_cost
         self.switch_cost = switch_cost
         self.action_space = spaces.Discrete(9)
-        self.observation_space = spaces.Box(0, 1, shape=(21 + 4 * WIDTH[observation],), dtype=np.float32)
+        self.observation_space = spaces.Box(0, 1, shape=(21,), dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
         self.stream, self.active = self.source(self.np_random)
-        self.windows = ProbeWindows(self.observation) if self.observation != "base" else None
         self.step_id = 0
         self.alpha = np.ones(4)
         self.beta = np.ones(4)
@@ -37,8 +33,6 @@ class SwitchingEnv(gym.Env):
 
     def observe(self):
         obs = np.empty(self.observation_space.shape, dtype=np.float32)
-        if self.windows is not None:
-            obs[21:] = self.windows.features.ravel()
         features = obs[:20].reshape(4, 5)
         features[:, 0] = 0
         features[self.active, 0] = 1
@@ -71,8 +65,6 @@ class SwitchingEnv(gym.Env):
         elif changed:
             self.active = action - 5
             self.last_switch = self.step_id
-        if self.windows is not None:
-            self.windows.advance(self.step_id, (int(arm), success) if tested else None)
         reward = float(row[self.active]) - self.test_cost * tested - self.switch_cost * changed
         info = dict(active=self.active, tested=bool(tested), changed=bool(changed))
         return self.observe(), float(reward), self.step_id == len(self.stream), False, info

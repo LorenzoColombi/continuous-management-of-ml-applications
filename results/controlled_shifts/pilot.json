@@ -1,37 +1,10 @@
 {
   "ppo_seed": 42,
   "steps": 262144,
-  "initial_model_zero_based": {
-    "B": 2,
-    "C": 2
-  },
+  "initial_model": 2,
   "records": [
     {
-      "scenario": "B_original",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "PPO",
-      "fairness": 0.6634721490421418,
-      "net": 0.6634721490421418,
-      "tests": 0,
-      "changes": 0,
-      "test_rate": 0.0,
-      "switches_per_1000": 0.0
-    },
-    {
-      "scenario": "B_date",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "PPO",
-      "fairness": 0.6634721490421418,
-      "net": 0.6634721490421418,
-      "tests": 0,
-      "changes": 0,
-      "test_rate": 0.0,
-      "switches_per_1000": 0.0
-    },
-    {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 0,
       "n": 8000,
       "method": "PPO",
@@ -43,7 +16,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 0,
       "n": 8000,
       "method": "PPO",
@@ -55,7 +28,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 0,
       "n": 8000,
       "method": "PPO",
@@ -67,7 +40,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 0,
       "n": 8000,
       "method": "PPO",
@@ -79,7 +52,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 0,
       "n": 4200,
       "method": "PPO",
@@ -91,7 +64,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 0,
       "n": 7892,
       "method": "PPO",
@@ -103,7 +76,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 0,
       "n": 7998,
       "method": "PPO",
@@ -115,7 +88,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 0,
       "n": 8000,
       "method": "PPO",
@@ -127,7 +100,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 1,
       "n": 8000,
       "method": "PPO",
@@ -139,7 +112,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 1,
       "n": 8000,
       "method": "PPO",
@@ -151,7 +124,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 1,
       "n": 8000,
       "method": "PPO",
@@ -163,7 +136,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 1,
       "n": 8000,
       "method": "PPO",
@@ -175,7 +148,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 1,
       "n": 4200,
       "method": "PPO",
@@ -187,7 +160,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 1,
       "n": 7916,
       "method": "PPO",
@@ -199,7 +172,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 1,
       "n": 7981,
       "method": "PPO",
@@ -211,7 +184,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 1,
       "n": 8000,
       "method": "PPO",
@@ -223,7 +196,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 2,
       "n": 8000,
       "method": "PPO",
@@ -235,7 +208,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 2,
       "n": 8000,
       "method": "PPO",
@@ -247,7 +220,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 2,
       "n": 8000,
       "method": "PPO",
@@ -259,7 +232,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 2,
       "n": 8000,
       "method": "PPO",
@@ -271,7 +244,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 2,
       "n": 4200,
       "method": "PPO",
@@ -283,7 +256,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 2,
       "n": 7861,
       "method": "PPO",
@@ -295,7 +268,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 2,
       "n": 7853,
       "method": "PPO",
@@ -307,7 +280,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 2,
       "n": 8000,
       "method": "PPO",
@@ -319,79 +292,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "B_original",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "Oracle",
-      "fairness": 0.7420990366739902,
-      "net": 0.7326665937627376,
-      "tests": 0,
-      "changes": 9488,
-      "test_rate": 0.0,
-      "switches_per_1000": 94.32442911252721
-    },
-    {
-      "scenario": "B_original",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "DMVW-Mem",
-      "fairness": 0.6602014136734633,
-      "net": 0.6501855073616399,
-      "tests": 100589,
-      "changes": 16,
-      "test_rate": 1.0,
-      "switches_per_1000": 0.15906311823360408
-    },
-    {
-      "scenario": "B_original",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "Keep",
-      "fairness": 0.6634721490421418,
-      "net": 0.6634721490421418,
-      "tests": 0,
-      "changes": 0,
-      "test_rate": 0.0,
-      "switches_per_1000": 0.0
-    },
-    {
-      "scenario": "B_date",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "Oracle",
-      "fairness": 0.7420990366739902,
-      "net": 0.7337641292785494,
-      "tests": 0,
-      "changes": 8384,
-      "test_rate": 0.0,
-      "switches_per_1000": 83.34907395440854
-    },
-    {
-      "scenario": "B_date",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "DMVW-Mem",
-      "fairness": 0.6735925399397549,
-      "net": 0.6635726570499757,
-      "tests": 100589,
-      "changes": 20,
-      "test_rate": 1.0,
-      "switches_per_1000": 0.19882889779200508
-    },
-    {
-      "scenario": "B_date",
-      "stream_seed": 0,
-      "n": 100589,
-      "method": "Keep",
-      "fairness": 0.6634721490421418,
-      "net": 0.6634721490421418,
-      "tests": 0,
-      "changes": 0,
-      "test_rate": 0.0,
-      "switches_per_1000": 0.0
-    },
-    {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 0,
       "n": 8000,
       "method": "Oracle",
@@ -403,7 +304,7 @@
       "switches_per_1000": 55.25
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 0,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -415,7 +316,7 @@
       "switches_per_1000": 0.125
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 0,
       "n": 8000,
       "method": "Keep",
@@ -427,7 +328,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 0,
       "n": 8000,
       "method": "Oracle",
@@ -439,7 +340,7 @@
       "switches_per_1000": 55.5
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 0,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -451,7 +352,7 @@
       "switches_per_1000": 0.875
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 0,
       "n": 8000,
       "method": "Keep",
@@ -463,7 +364,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 0,
       "n": 8000,
       "method": "Oracle",
@@ -475,7 +376,7 @@
       "switches_per_1000": 60.875
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 0,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -487,7 +388,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 0,
       "n": 8000,
       "method": "Keep",
@@ -499,7 +400,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 0,
       "n": 8000,
       "method": "Oracle",
@@ -511,7 +412,7 @@
       "switches_per_1000": 108.5
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 0,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -523,7 +424,7 @@
       "switches_per_1000": 0.375
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 0,
       "n": 8000,
       "method": "Keep",
@@ -535,7 +436,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 0,
       "n": 4200,
       "method": "Oracle",
@@ -547,7 +448,7 @@
       "switches_per_1000": 80.47619047619048
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 0,
       "n": 4200,
       "method": "DMVW-Mem",
@@ -559,7 +460,7 @@
       "switches_per_1000": 0.47619047619047616
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 0,
       "n": 4200,
       "method": "Keep",
@@ -571,7 +472,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 0,
       "n": 7892,
       "method": "Oracle",
@@ -583,7 +484,7 @@
       "switches_per_1000": 55.499239736441965
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 0,
       "n": 7892,
       "method": "DMVW-Mem",
@@ -595,7 +496,7 @@
       "switches_per_1000": 0.12671059300557527
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 0,
       "n": 7892,
       "method": "Keep",
@@ -607,7 +508,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 0,
       "n": 7998,
       "method": "Oracle",
@@ -619,7 +520,7 @@
       "switches_per_1000": 55.5138784696174
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 0,
       "n": 7998,
       "method": "DMVW-Mem",
@@ -631,7 +532,7 @@
       "switches_per_1000": 0.8752188047011753
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 0,
       "n": 7998,
       "method": "Keep",
@@ -643,7 +544,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 0,
       "n": 8000,
       "method": "Oracle",
@@ -655,7 +556,7 @@
       "switches_per_1000": 130.875
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 0,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -667,7 +568,7 @@
       "switches_per_1000": 0.875
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 0,
       "n": 8000,
       "method": "Keep",
@@ -679,7 +580,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 1,
       "n": 8000,
       "method": "Oracle",
@@ -691,7 +592,7 @@
       "switches_per_1000": 51.875
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 1,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -703,7 +604,7 @@
       "switches_per_1000": 0.125
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 1,
       "n": 8000,
       "method": "Keep",
@@ -715,7 +616,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 1,
       "n": 8000,
       "method": "Oracle",
@@ -727,7 +628,7 @@
       "switches_per_1000": 52.625
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 1,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -739,7 +640,7 @@
       "switches_per_1000": 0.875
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 1,
       "n": 8000,
       "method": "Keep",
@@ -751,7 +652,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 1,
       "n": 8000,
       "method": "Oracle",
@@ -763,7 +664,7 @@
       "switches_per_1000": 58.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 1,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -775,7 +676,7 @@
       "switches_per_1000": 1.25
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 1,
       "n": 8000,
       "method": "Keep",
@@ -787,7 +688,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 1,
       "n": 8000,
       "method": "Oracle",
@@ -799,7 +700,7 @@
       "switches_per_1000": 105.625
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 1,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -811,7 +712,7 @@
       "switches_per_1000": 0.125
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 1,
       "n": 8000,
       "method": "Keep",
@@ -823,7 +724,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 1,
       "n": 4200,
       "method": "Oracle",
@@ -835,7 +736,7 @@
       "switches_per_1000": 77.14285714285714
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 1,
       "n": 4200,
       "method": "DMVW-Mem",
@@ -847,7 +748,7 @@
       "switches_per_1000": 0.47619047619047616
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 1,
       "n": 4200,
       "method": "Keep",
@@ -859,7 +760,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 1,
       "n": 7916,
       "method": "Oracle",
@@ -871,7 +772,7 @@
       "switches_per_1000": 51.793835270338555
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 1,
       "n": 7916,
       "method": "DMVW-Mem",
@@ -883,7 +784,7 @@
       "switches_per_1000": 0.12632642748863063
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 1,
       "n": 7916,
       "method": "Keep",
@@ -895,7 +796,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 1,
       "n": 7981,
       "method": "Oracle",
@@ -907,7 +808,7 @@
       "switches_per_1000": 52.499686756045605
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 1,
       "n": 7981,
       "method": "DMVW-Mem",
@@ -919,7 +820,7 @@
       "switches_per_1000": 0.8770830722967047
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 1,
       "n": 7981,
       "method": "Keep",
@@ -931,7 +832,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 1,
       "n": 8000,
       "method": "Oracle",
@@ -943,7 +844,7 @@
       "switches_per_1000": 128.75
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 1,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -955,7 +856,7 @@
       "switches_per_1000": 0.25
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 1,
       "n": 8000,
       "method": "Keep",
@@ -967,7 +868,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 2,
       "n": 8000,
       "method": "Oracle",
@@ -979,7 +880,7 @@
       "switches_per_1000": 56.375
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 2,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -991,7 +892,7 @@
       "switches_per_1000": 0.125
     },
     {
-      "scenario": "C_abrupt",
+      "scenario": "abrupt",
       "stream_seed": 2,
       "n": 8000,
       "method": "Keep",
@@ -1003,7 +904,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 2,
       "n": 8000,
       "method": "Oracle",
@@ -1015,7 +916,7 @@
       "switches_per_1000": 57.125
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 2,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -1027,7 +928,7 @@
       "switches_per_1000": 0.875
     },
     {
-      "scenario": "C_recurring",
+      "scenario": "recurring",
       "stream_seed": 2,
       "n": 8000,
       "method": "Keep",
@@ -1039,7 +940,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 2,
       "n": 8000,
       "method": "Oracle",
@@ -1051,7 +952,7 @@
       "switches_per_1000": 62.375
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 2,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -1063,7 +964,7 @@
       "switches_per_1000": 0.5
     },
     {
-      "scenario": "C_short",
+      "scenario": "short",
       "stream_seed": 2,
       "n": 8000,
       "method": "Keep",
@@ -1075,7 +976,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 2,
       "n": 8000,
       "method": "Oracle",
@@ -1087,7 +988,7 @@
       "switches_per_1000": 104.875
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 2,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -1099,7 +1000,7 @@
       "switches_per_1000": 0.125
     },
     {
-      "scenario": "C_gradual",
+      "scenario": "gradual",
       "stream_seed": 2,
       "n": 8000,
       "method": "Keep",
@@ -1111,7 +1012,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 2,
       "n": 4200,
       "method": "Oracle",
@@ -1123,7 +1024,7 @@
       "switches_per_1000": 79.04761904761905
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 2,
       "n": 4200,
       "method": "DMVW-Mem",
@@ -1135,7 +1036,7 @@
       "switches_per_1000": 0.47619047619047616
     },
     {
-      "scenario": "C_transient",
+      "scenario": "transient",
       "stream_seed": 2,
       "n": 4200,
       "method": "Keep",
@@ -1147,7 +1048,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 2,
       "n": 7861,
       "method": "Oracle",
@@ -1159,7 +1060,7 @@
       "switches_per_1000": 55.3364711868719
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 2,
       "n": 7861,
       "method": "DMVW-Mem",
@@ -1171,7 +1072,7 @@
       "switches_per_1000": 0.12721027859051012
     },
     {
-      "scenario": "C_abrupt_jitter",
+      "scenario": "abrupt_jitter",
       "stream_seed": 2,
       "n": 7861,
       "method": "Keep",
@@ -1183,7 +1084,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 2,
       "n": 7853,
       "method": "Oracle",
@@ -1195,7 +1096,7 @@
       "switches_per_1000": 55.902202979752964
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 2,
       "n": 7853,
       "method": "DMVW-Mem",
@@ -1207,7 +1108,7 @@
       "switches_per_1000": 0.8913790907933274
     },
     {
-      "scenario": "C_recurring_jitter",
+      "scenario": "recurring_jitter",
       "stream_seed": 2,
       "n": 7853,
       "method": "Keep",
@@ -1219,7 +1120,7 @@
       "switches_per_1000": 0.0
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 2,
       "n": 8000,
       "method": "Oracle",
@@ -1231,7 +1132,7 @@
       "switches_per_1000": 131.375
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 2,
       "n": 8000,
       "method": "DMVW-Mem",
@@ -1243,7 +1144,7 @@
       "switches_per_1000": 0.25
     },
     {
-      "scenario": "C_shuffled",
+      "scenario": "shuffled",
       "stream_seed": 2,
       "n": 8000,
       "method": "Keep",

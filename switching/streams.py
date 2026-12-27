@@ -1,6 +1,6 @@
 """Use pilot validation people for policy training and pilot test people for evaluation."""
 import numpy as np
-from experiments.pilot_bc import OUT, load_data, retrain
+from experiments.data import OUT, load_data, retrain
 
 PAIR = ("BRIDGEPORT CC", "MANSON YI")
 

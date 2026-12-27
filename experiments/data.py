@@ -82,26 +82,3 @@ def retrain(data, train, smoothing, seed=SEED):
         scores.append(variance)
         predictions.append(factual)
     return np.column_stack(scores), np.column_stack(predictions)
-
-
-def main():
-    data, train = load_data()
-    held = data[data.split != "train"].reset_index(drop=True)
-    for smoothing in [.01, .1, 1.]:
-        variance, pred = retrain(data, train, smoothing)
-        valid = held.split == "valid"
-        print(smoothing, 'valid', (variance[valid]<200).mean(0),
-              (pred[valid]==held.loc[valid,'BOND AMOUNT'].to_numpy()[:,None]).mean(0))
-        v = pd.DataFrame(variance[valid]<200)
-        print(v.groupby(held.loc[valid,'FACILITY'].to_numpy()).mean().loc[
-            held.loc[valid,'FACILITY'].value_counts().head(9).index].round(3))
-        np.savez_compressed(OUT / f"pred_{smoothing}.npz", variance=variance, pred=pred)
-
-
-    for seed in [43, 44]:
-        variance, pred = retrain(data, train, 1., seed)
-        np.savez_compressed(OUT / f"replica_{seed}.npz", variance=variance, pred=pred)
-
-
-if __name__ == "__main__":
-    main()

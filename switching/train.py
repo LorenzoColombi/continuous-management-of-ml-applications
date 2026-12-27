@@ -1,3 +1,4 @@
+"""Train PPO for the controlled-shift benchmark."""
 import argparse
 from pathlib import Path
 
@@ -6,58 +7,49 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.env_util import make_vec_env
 
-from .environment import SWITCH_COST, SwitchingEnv
-from .windows import WIDTH
+from .environment import SwitchingEnv, TEST_COST
 from .streams import pools, training_source
 
-
-CAMPAIGN = {
-    **{mode: (.99, .01, 2.) for mode in WIDTH if mode != "base"},
-    "long": (.99, .01, SWITCH_COST),
-    "low_test": (.99, .001, SWITCH_COST),
-    "free_99": (.99, 0., SWITCH_COST),
-    "switch_05": (.99, .01, .5),
-    "switch_10": (.99, .01, 1.),
-    "switch_20": (.99, .01, 2.),
-    "test02_switch2": (.99, .02, 2.),
-    "test05_switch2": (.99, .05, 2.),
-    "test01_switch4": (.99, .01, 4.),
-    "test02_switch4": (.99, .02, 4.),
-    "test05_switch4": (.99, .05, 4.),
-    "gamma": (.999, .01, SWITCH_COST),
-    "low_cost": (.999, .001, SWITCH_COST),
-    "free_test": (.999, 0., SWITCH_COST),
-}
+CHECKPOINTS = Path("output/controlled_shifts/checkpoints")
+SEEDS = (42, 43, 44)
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--steps", type=int, default=None)
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--variant", choices=CAMPAIGN)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--steps", type=int, default=2_000_000)
+    parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
+    parser.add_argument("--gamma", type=float, default=.99)
+    parser.add_argument("--test-cost", type=float, default=TEST_COST)
+    parser.add_argument("--switch-cost", type=float, default=2.)
+    parser.add_argument("--checkpoint-dir", type=Path, default=CHECKPOINTS)
     args = parser.parse_args()
-    gamma, cost, switch_cost = CAMPAIGN[args.variant or "long"]
-    steps = args.steps or (2_000_000 if args.variant else 262144)
+    if args.steps < 1 or len(set(args.seeds)) != len(args.seeds):
+        parser.error("Use positive steps and distinct seeds")
+    if not (0 < args.gamma <= 1 and 0 <= args.test_cost < float("inf")
+            and 0 <= args.switch_cost < float("inf")):
+        parser.error("Use gamma in (0, 1] and finite nonnegative costs")
     torch.set_num_threads(1)
     training, _ = pools()
     source = training_source(*training)
-    observation = args.variant if args.variant in WIDTH else "base"
-    kwargs = dict(test_cost=cost, switch_cost=switch_cost, observation=observation)
-    check_env(SwitchingEnv(source, **kwargs))
-    vec = make_vec_env(lambda: SwitchingEnv(source, **kwargs), n_envs=16, seed=args.seed)
-    model = PPO("MlpPolicy", vec, seed=args.seed, device="cpu", gamma=gamma, n_steps=512,
-                batch_size=256, ent_coef=.01, policy_kwargs={"net_arch": [128, 128]})
-    model.learn(steps, log_interval=25)
-    output = Path("output/ppo")
-    if args.variant:
-        output = output / args.variant
-    output.mkdir(parents=True, exist_ok=True)
-    model.observation_mode = observation
-    model.training_test_cost = cost
-    model.training_switch_cost = switch_cost
-    model.save(output / f"seed_{args.seed}")
-    print("Training steps:", model.num_timesteps)
-    vec.close()
+
+    def environment():
+        return SwitchingEnv(source, test_cost=args.test_cost, switch_cost=args.switch_cost)
+
+    check_env(environment())
+    args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    for seed in args.seeds:
+        vec = make_vec_env(environment, n_envs=16, seed=seed)
+        try:
+            model = PPO("MlpPolicy", vec, seed=seed, device="cpu", gamma=args.gamma,
+                        n_steps=512, batch_size=256, ent_coef=.01,
+                        policy_kwargs={"net_arch": [128, 128]})
+            model.learn(args.steps, log_interval=25)
+            model.training_test_cost = args.test_cost
+            model.training_switch_cost = args.switch_cost
+            model.save(args.checkpoint_dir / f"seed_{seed}")
+            print(f"Seed {seed}: trained for {model.num_timesteps} steps")
+        finally:
+            vec.close()
 
 
 if __name__ == "__main__":
