@@ -96,7 +96,7 @@ def load_dataset(filename):
     dataset['FACILITY'] = dataset['FACILITY'].astype('category')
     dataset['DETAINER'] = dataset['DETAINER'].astype('category')
     # load dictionary for categorical fields
-    with open('le_modelv_v2.pkl', 'rb') as f2:
+    with open(pathlib.Path(__file__).with_name('le_modelv_v2.pkl'), 'rb') as f2:
         model_dic= pickle.load(f2)
     # list fields to do Label encoding
     col_list =  ['OFFENSE', 'FACILITY', 'DETAINER']
@@ -387,14 +387,14 @@ memory = 0.25
 start = perf_counter_ns() 
 
 # get working directory
-locapath = str(pathlib.Path().absolute())
+locapath = pathlib.Path(__file__).resolve().parents[1]
 # load models
 models = []
-models.append(load(locapath + '\\models\\fairmlmodel_NB_v2_01.joblib') )
-models.append(load(locapath + '\\models\\fairmlmodel_NB_v2_02.joblib') )
-# models.append(load(locapath + '\\models\\fairmlmodel_NB_v2_03.joblib') )  removed for low performances cfr. table 1
-models.append(load(locapath + '\\models\\fairmlmodel_NB_v2_04.joblib') )
-models.append(load(locapath + '\\models\\fairmlmodel_NB_v2_05.joblib') )
+models.append(load(locapath / 'models' / 'fairmlmodel_NB_v2_01.joblib') )
+models.append(load(locapath / 'models' / 'fairmlmodel_NB_v2_02.joblib') )
+# models.append(load(locapath / 'models' / 'fairmlmodel_NB_v2_03.joblib') )  removed for low performances cfr. table 1
+models.append(load(locapath / 'models' / 'fairmlmodel_NB_v2_04.joblib') )
+models.append(load(locapath / 'models' / 'fairmlmodel_NB_v2_05.joblib') )
 # open csv files for logging
 # experiment used - for logging filenames
 strExperimentSortedOrNot = 'expAll_'
@@ -417,7 +417,7 @@ experiments = ['TestSet_01.csv','TestSet_02.csv','TestSet_03.csv','TestSet_04.cs
 
 
 for experiment in experiments:
-    data_for_test = load_dataset(locapath + "\\data\\" + experiment)
+    data_for_test = load_dataset(locapath / "data" / experiment)
     print(experiment)    
     # k armed bandit
     k_arm_bandit(experiment, models, data_for_test, memory, alpha=0.05, burn_in=100 ) 
