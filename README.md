@@ -58,6 +58,31 @@ Mean results on the 24 evaluation streams. PPO uses stochastic inference with on
 
 PPO uses 67.94% fewer tests than DMVW-Mem with a 0.15 percentage-point fairness gap and more frequent switches. The results describe controlled replay and an exploratory evaluation with three training seeds. The earlier deterministic pilot on the same streams obtained the same scores as Keep. [Reference records](results/controlled_shifts/reference.json) · [Pilot records](results/controlled_shifts/pilot.json)
 
+## Observation and monitoring ablations
+
+The ablation runner trains three seeds for each variant and evaluates them on the same streams and costs as the reference.
+
+```sh
+.venv/bin/python -m switching.ablation --workers 6
+```
+
+The `no_uncertainty` variant removes the four Beta standard deviations from the observation. The `monitor_active` variant tests the deployed model on every request after applying any switch and adds the result to its Beta and recent history. An explicit test of a different model incurs a second test. Testing the deployed model explicitly is counted once. The inference policy still chooses from the nine actions. The mandatory test is charged during training and evaluation. Thus its test rate counts tests per request and can exceed 100%.
+
+Checkpoints are stored in `output/ablations/` and per-stream results in `results/ablations/`. The runner reuses existing checkpoints. PPO training and evaluation should be rerun in a fresh directory after changing the implementation.
+
+Both variants use 2,007,040 training steps per seed, gamma 0.99 and training costs of 0.01 per test and 2 per effective switch. The comparison averages the same 24 evaluation streams across seeds 42, 43 and 44. Evaluation charges 0.01 per test and 0.1 per switch.
+
+| Policy | Fairness | Tests per request | Switches / 1,000 | Net reward |
+| --- | ---: | ---: | ---: | ---: |
+| Keep | 63.59% | 0.000 | 0.00 | 0.63590 |
+| DMVW-Mem | 67.76% | 1.000 | 0.47 | 0.66759 |
+| PPO reference | 67.61% | 0.321 | 4.24 | 0.67248 |
+| PPO without uncertainty | 66.12% | 0.473 | 18.29 | 0.65465 |
+| PPO with active monitoring | 67.63% | 1.245 | 4.40 | 0.66344 |
+| Oracle | 75.22% | 0.000 | 74.30 | 0.74480 |
+
+The no-uncertainty results vary substantially across training seeds. Fairness is 63.35%, 67.98% and 67.04% for seeds 42, 43 and 44. Each policy has one stochastic evaluation per stream. These exploratory results use the same held-out people and controlled scenarios as the reference. [No-uncertainty records](results/ablations/no_uncertainty.json) · [Active-monitoring records](results/ablations/monitor_active.json)
+
 ## Original work
 
 This fork builds on *Continuous Management of Machine Learning-Based Application Behavior* by Marco Anisetti, Claudio A. Ardagna, Nicola Bena, Ernesto Damiani and Paolo G. Panero. The original implementation, citation and acknowledgements are preserved with the paper artifacts. [Original implementation and attribution](paper/README.md) · [Paper](https://arxiv.org/abs/2311.12686)

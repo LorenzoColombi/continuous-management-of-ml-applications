@@ -16,6 +16,7 @@ SEEDS = (42, 43, 44)
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mode", choices=("baseline", "no_uncertainty", "monitor_active"), default="baseline")
     parser.add_argument("--steps", type=int, default=2_000_000)
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     parser.add_argument("--gamma", type=float, default=.99)
@@ -33,7 +34,7 @@ def main():
     source = training_source(*training)
 
     def environment():
-        return SwitchingEnv(source, test_cost=args.test_cost, switch_cost=args.switch_cost)
+        return SwitchingEnv(source, test_cost=args.test_cost, switch_cost=args.switch_cost, mode=args.mode)
 
     check_env(environment())
     args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
@@ -44,6 +45,7 @@ def main():
                         n_steps=512, batch_size=256, ent_coef=.01,
                         policy_kwargs={"net_arch": [128, 128]})
             model.learn(args.steps, log_interval=25)
+            model.observation_mode = args.mode
             model.training_test_cost = args.test_cost
             model.training_switch_cost = args.switch_cost
             model.save(args.checkpoint_dir / f"seed_{seed}")

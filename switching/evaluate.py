@@ -24,7 +24,7 @@ def score(stream, initial, deployed, tests):
 
 
 def evaluate_ppo(model, cases, deterministic=False):
-    envs = [SwitchingEnv(lambda rng, case=case: case) for case in cases]
+    envs = [SwitchingEnv(lambda rng, case=case: case, mode=getattr(model, "observation_mode", "baseline")) for case in cases]
     states = [env.reset()[0] for env in envs]
     deployed = [np.empty(len(stream), dtype=int) for stream, _ in cases]
     tests = [0] * len(cases)
@@ -36,7 +36,7 @@ def evaluate_ppo(model, cases, deterministic=False):
         for i, action in zip(alive, actions):
             states[i], _, done, _, info = envs[i].step(int(action))
             deployed[i][t] = info["active"]
-            tests[i] += info["tested"]
+            tests[i] += info["test_count"]
             if not done:
                 continuing.append(i)
         alive = continuing

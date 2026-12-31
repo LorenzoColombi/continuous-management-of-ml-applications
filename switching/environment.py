@@ -10,14 +10,17 @@ SWITCH_COST = 0.1
 
 
 class SwitchingEnv(gym.Env):
-    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST):
+    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST, mode="baseline"):
         super().__init__()
+        if mode not in ("baseline", "no_uncertainty", "monitor_active"):
+            raise ValueError(f"Unknown mode: {mode}")
+        self.mode = mode
         self.source = source
         self.decay = decay
         self.test_cost = test_cost
         self.switch_cost = switch_cost
         self.action_space = spaces.Discrete(9)
-        self.observation_space = spaces.Box(0, 1, shape=(21,), dtype=np.float32)
+        self.observation_space = spaces.Box(0, 1, shape=(17 if mode == "no_uncertainty" else 21,), dtype=np.float32)
 
     def reset(self, *, seed=None, options=None):
         super().reset(seed=seed)
@@ -32,7 +35,7 @@ class SwitchingEnv(gym.Env):
         return self.observe(), {}
 
     def observe(self):
-        obs = np.empty(self.observation_space.shape, dtype=np.float32)
+        obs = np.empty(21, dtype=np.float32)
         features = obs[:20].reshape(4, 5)
         features[:, 0] = 0
         features[self.active, 0] = 1
@@ -43,7 +46,7 @@ class SwitchingEnv(gym.Env):
         features[:, 3] = np.minimum(self.step_id - self.last_test, 1000) / 1000
         features[:, 4] = self.rates
         obs[20] = min(self.step_id - self.last_switch, 1000) / 1000
-        return obs
+        return np.delete(obs, [2, 7, 12, 17]) if self.mode == "no_uncertainty" else obs
 
     def step(self, action):
         if not self.action_space.contains(action):
@@ -54,17 +57,24 @@ class SwitchingEnv(gym.Env):
         self.beta = 1 + self.decay * (self.beta - 1)
         tested = 1 <= action <= 4
         changed = action >= 5 and action - 5 != self.active
-        if tested:
-            arm = action - 1
+        explicit_arm = action - 1 if tested else None
+        if changed:
+            self.active = action - 5
+            self.last_switch = self.step_id
+        arms = set()
+        if explicit_arm is not None:
+            arms.add(explicit_arm)
+        if self.mode == "monitor_active":
+            arms.add(self.active)
+        for arm in arms:
             success = int(row[arm])
             self.alpha[arm] += success
             self.beta[arm] += 1 - success
             self.last_test[arm] = self.step_id
             self.recent[arm].append(success)
             self.rates[arm] = sum(self.recent[arm]) / len(self.recent[arm])
-        elif changed:
-            self.active = action - 5
-            self.last_switch = self.step_id
-        reward = float(row[self.active]) - self.test_cost * tested - self.switch_cost * changed
-        info = dict(active=self.active, tested=bool(tested), changed=bool(changed))
+        test_count = len(arms)
+        reward = float(row[self.active]) - self.test_cost * test_count - self.switch_cost * changed
+        info = dict(active=self.active, tested=bool(test_count), test_count=test_count,
+                    explicit_test=bool(tested), changed=bool(changed))
         return self.observe(), float(reward), self.step_id == len(self.stream), False, info
