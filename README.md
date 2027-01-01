@@ -83,6 +83,27 @@ Both variants use 2,007,040 training steps per seed, gamma 0.99 and training cos
 
 The no-uncertainty results vary substantially across training seeds. Fairness is 63.35%, 67.98% and 67.04% for seeds 42, 43 and 44. Each policy has one stochastic evaluation per stream. These exploratory results use the same held-out people and controlled scenarios as the reference. [No-uncertainty records](results/ablations/no_uncertainty.json) · [Active-monitoring records](results/ablations/monitor_active.json)
 
+## Joint fairness and accuracy
+
+The joint PPO agent uses the same base observation and action space. Its training reward averages the deployed model’s binary fairness outcome and exact-match accuracy, then subtracts the monitoring and switch costs. Accuracy is 1 when the predicted bond amount equals the recorded amount using the request’s original features. Only the reward uses accuracy. Monitoring still updates the observation with fairness outcomes.
+
+```sh
+.venv/bin/python -m switching.train --accuracy-weight 0.5 --checkpoint-dir output/joint_accuracy
+.venv/bin/python -m switching.evaluate --include-accuracy --checkpoint-dir output/joint_accuracy --output results/accuracy/joint_ppo.json
+```
+
+Add `--include-accuracy` when evaluating any existing checkpoint to score its deployment decisions on both outcomes. The JSON reports `net` for the original fairness objective and `joint_net` for the equal-weight objective. Both charge 0.01 per test and 0.1 per effective switch. The oracle in this comparison still optimizes the fairness objective. [Per-stream results](results/accuracy/)
+
+| Policy | Fairness | Accuracy | Tests per request | Switches / 1,000 | Fairness net | Joint net |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Keep | 63.59% | 7.80% | 0.000 | 0.00 | 0.63590 | 0.35696 |
+| DMVW-Mem | 67.76% | 7.78% | 1.000 | 0.47 | 0.66759 | 0.36768 |
+| PPO reference | 67.61% | 7.78% | 0.321 | 4.24 | 0.67248 | 0.37331 |
+| PPO without uncertainty | 66.12% | 7.77% | 0.473 | 18.29 | 0.65465 | 0.36292 |
+| PPO with active monitoring | 67.63% | 7.79% | 1.245 | 4.40 | 0.66344 | 0.36423 |
+| PPO fairness + accuracy | 65.52% | 7.79% | 0.232 | 2.15 | 0.65268 | 0.36403 |
+| Fairness oracle | 75.22% | 7.65% | 0.000 | 74.30 | 0.74480 | 0.40696 |
+
 ## Original work
 
 This fork builds on *Continuous Management of Machine Learning-Based Application Behavior* by Marco Anisetti, Claudio A. Ardagna, Nicola Bena, Ernesto Damiani and Paolo G. Panero. The original implementation, citation and acknowledgements are preserved with the paper artifacts. [Original implementation and attribution](paper/README.md) · [Paper](https://arxiv.org/abs/2311.12686)

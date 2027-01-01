@@ -9,6 +9,17 @@ class AblationTests(unittest.TestCase):
                            test_cost=.01, switch_cost=2, mode=mode)
         return env, env.reset()[0]
 
+    def test_accuracy_reward_tracks_deployed_model(self):
+        row = np.array([[1, 0, 0, 0, 0, 1, 0, 0]])
+        env = SwitchingEnv(lambda rng: (row, 0), accuracy_weight=.5)
+        env.reset()
+        obs, reward, _, _, _ = env.step(2)
+        self.assertAlmostEqual(reward, .49)
+        self.assertLess(obs[6], .5)
+        env.reset()
+        _, reward, _, _, _ = env.step(6)
+        self.assertAlmostEqual(reward, .4)
+
     def test_removed_uncertainty(self):
         base, a = self.env("baseline")
         ablation, b = self.env("no_uncertainty")

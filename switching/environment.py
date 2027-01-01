@@ -10,11 +10,12 @@ SWITCH_COST = 0.1
 
 
 class SwitchingEnv(gym.Env):
-    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST, mode="baseline"):
+    def __init__(self, source, decay=0.995, test_cost=TEST_COST, switch_cost=SWITCH_COST, mode="baseline", accuracy_weight=0.):
         super().__init__()
         if mode not in ("baseline", "no_uncertainty", "monitor_active"):
             raise ValueError(f"Unknown mode: {mode}")
         self.mode = mode
+        self.accuracy_weight = accuracy_weight
         self.source = source
         self.decay = decay
         self.test_cost = test_cost
@@ -74,7 +75,10 @@ class SwitchingEnv(gym.Env):
             self.recent[arm].append(success)
             self.rates[arm] = sum(self.recent[arm]) / len(self.recent[arm])
         test_count = len(arms)
-        reward = float(row[self.active]) - self.test_cost * test_count - self.switch_cost * changed
+        utility = float(row[self.active])
+        if self.accuracy_weight:
+            utility = (1 - self.accuracy_weight) * utility + self.accuracy_weight * float(row[4 + self.active])
+        reward = utility - self.test_cost * test_count - self.switch_cost * changed
         info = dict(active=self.active, tested=bool(test_count), test_count=test_count,
                     explicit_test=bool(tested), changed=bool(changed))
         return self.observe(), float(reward), self.step_id == len(self.stream), False, info

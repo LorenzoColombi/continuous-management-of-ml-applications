@@ -5,7 +5,7 @@ from experiments.data import OUT, load_data, retrain
 PAIR = ("BRIDGEPORT CC", "MANSON YI")
 
 
-def pools():
+def pools(include_accuracy=False):
     data, train = load_data()
     cache = OUT / "pred_1.0.npz"
     if not cache.exists():
@@ -14,7 +14,10 @@ def pools():
     held = data[data.split != "train"].reset_index(drop=True)
     with np.load(cache) as archive:
         y = archive["variance"] < 200
-    if y.shape != (len(held), 4):
+        if include_accuracy:
+            correct = archive["pred"] == held["BOND AMOUNT"].to_numpy()[:, None]
+            y = np.concatenate((y, correct), axis=1)
+    if y.shape != (len(held), 8 if include_accuracy else 4):
         raise ValueError("Incompatible pilot cache")
     valid = held.split == "valid"
     return (held[valid].reset_index(drop=True), y[valid]), (held[~valid].reset_index(drop=True), y[~valid])
@@ -42,7 +45,7 @@ def training_source(frame, y):
                 mask = (time >= onset) & (time < onset + rng.integers(50, 400))
             else:
                 mask = (time // rng.integers(100, 800)) % 2 == 1
-            stream = np.empty((size, 4), dtype=bool)
+            stream = np.empty((size, y.shape[1]), dtype=bool)
             for i, selected in enumerate((~mask, mask)):
                 pool = regimes[i ^ start]
                 stream[selected] = pool[rng.choice(len(pool), selected.sum(), replace=False)]

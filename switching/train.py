@@ -18,6 +18,7 @@ SEEDS = (42, 43, 44)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mode", choices=("baseline", "no_uncertainty", "monitor_active"), default="baseline")
+    parser.add_argument("--accuracy-weight", type=float, default=0.)
     parser.add_argument("--steps", type=int, default=2_000_000)
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     parser.add_argument("--gamma", type=float, default=.99)
@@ -30,12 +31,14 @@ def main():
     if not (0 < args.gamma <= 1 and 0 <= args.test_cost < float("inf")
             and 0 <= args.switch_cost < float("inf")):
         parser.error("Use gamma in (0, 1] and finite nonnegative costs")
+    if not 0 <= args.accuracy_weight <= 1:
+        parser.error("Use an accuracy weight in [0, 1]")
     torch.set_num_threads(1)
-    training, _ = pools()
+    training, _ = pools(include_accuracy=bool(args.accuracy_weight))
     source = training_source(*training)
 
     def environment():
-        return SwitchingEnv(source, test_cost=args.test_cost, switch_cost=args.switch_cost, mode=args.mode)
+        return SwitchingEnv(source, test_cost=args.test_cost, switch_cost=args.switch_cost, mode=args.mode, accuracy_weight=args.accuracy_weight)
 
     check_env(environment())
     args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
@@ -49,6 +52,7 @@ def main():
             model.set_logger(configure(str(log_dir), ["stdout", "csv"]))
             model.learn(args.steps, log_interval=1)
             model.observation_mode = args.mode
+            model.accuracy_weight = args.accuracy_weight
             model.training_test_cost = args.test_cost
             model.training_switch_cost = args.switch_cost
             model.save(args.checkpoint_dir / f"seed_{seed}")

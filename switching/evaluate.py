@@ -19,8 +19,13 @@ def score(stream, initial, deployed, tests):
     n = len(stream)
     changes = int(np.count_nonzero(np.diff(np.r_[initial, deployed])))
     fairness = float(stream[np.arange(n), deployed].mean())
-    return dict(fairness=fairness, net=fairness - (tests * TEST_COST + changes * SWITCH_COST)/n,
-                tests=tests, changes=changes, test_rate=tests/n, switches_per_1000=1000*changes/n)
+    costs = (tests * TEST_COST + changes * SWITCH_COST) / n
+    result = dict(fairness=fairness, net=fairness-costs, tests=tests, changes=changes,
+                  test_rate=tests/n, switches_per_1000=1000*changes/n)
+    if stream.shape[1] == 8:
+        accuracy = float(stream[np.arange(n), deployed + 4].mean())
+        result.update(accuracy=accuracy, joint_net=.5*(fairness + accuracy)-costs)
+    return result
 
 
 def evaluate_ppo(model, cases, deterministic=False, *, fairness_traces=None):
@@ -51,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     parser.add_argument("--repeats", type=int, default=3, help="Number of shared evaluation stream seeds")
+    parser.add_argument("--include-accuracy", action="store_true")
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--checkpoint-dir", type=Path, default=CHECKPOINTS)
     parser.add_argument("--output", type=Path, default=Path("output/controlled_shifts/evaluation.json"))
@@ -58,8 +64,8 @@ def main():
     if args.repeats < 1 or len(set(args.seeds)) != len(args.seeds):
         parser.error("Use positive repeats and distinct seeds")
     torch.set_num_threads(1)
-    (train, train_y), (test, y) = pools()
-    initial = int(np.mean([train_y[train.FACILITY == f].mean(0) for f in PAIR], axis=0).argmax())
+    (train, train_y), (test, y) = pools(include_accuracy=args.include_accuracy)
+    initial = int(np.mean([train_y[train.FACILITY == f, :4].mean(0) for f in PAIR], axis=0).argmax())
     cases, keys, records, checkpoints = [], [], [], []
     for seed in range(args.repeats):
         for name, idx in scenarios(test, PAIR, seed):
@@ -69,20 +75,23 @@ def main():
             keys.append(key)
             for method, (path, tests) in (
                 ("Keep", (np.full(len(stream), initial), 0)),
-                ("DMVW-Mem", dmvw_mem(stream, initial, seed)),
-                ("Oracle", oracle(stream, initial)),
+                ("DMVW-Mem", dmvw_mem(stream[:, :4], initial, seed)),
+                ("Oracle", oracle(stream[:, :4], initial)),
             ):
                 records.append(dict(**key, method=method, **score(stream, initial, path, tests)))
     for seed in args.seeds:
         model = PPO.load(args.checkpoint_dir / f"seed_{seed}", device="cpu")
         if model.seed != seed:
             raise ValueError(f"Checkpoint seed does not match {seed}")
-        checkpoints.append(dict(seed=seed, steps=model.num_timesteps, gamma=model.gamma,
+        checkpoints.append(dict(accuracy_weight=getattr(model, "accuracy_weight", 0.), seed=seed, steps=model.num_timesteps, gamma=model.gamma,
                                 test_cost=model.training_test_cost, switch_cost=model.training_switch_cost))
         torch.manual_seed(seed)
         metrics = evaluate_ppo(model, cases, args.deterministic)
         records.extend(dict(**key, method="PPO", seed=seed, **row) for key, row in zip(keys, metrics))
-    mean = pd.DataFrame(records).groupby("method")[["fairness", "test_rate", "switches_per_1000", "net"]].mean()
+    columns = ["fairness", "test_rate", "switches_per_1000", "net"]
+    if args.include_accuracy:
+        columns.extend(("accuracy", "joint_net"))
+    mean = pd.DataFrame(records).groupby("method")[columns].mean()
     print(mean.round(5).to_string())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(dict(initial_model=initial, deterministic=args.deterministic,
