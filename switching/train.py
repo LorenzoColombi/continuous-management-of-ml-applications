@@ -6,6 +6,7 @@ import torch
 from stable_baselines3 import PPO
 from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.env_util import make_vec_env
+from stable_baselines3.common.logger import configure
 
 from .environment import SwitchingEnv, TEST_COST
 from .streams import pools, training_source
@@ -44,7 +45,9 @@ def main():
             model = PPO("MlpPolicy", vec, seed=seed, device="cpu", gamma=args.gamma,
                         n_steps=512, batch_size=256, ent_coef=.01,
                         policy_kwargs={"net_arch": [128, 128]})
-            model.learn(args.steps, log_interval=25)
+            log_dir = args.checkpoint_dir / f"training_seed_{seed}"
+            model.set_logger(configure(str(log_dir), ["stdout", "csv"]))
+            model.learn(args.steps, log_interval=1)
             model.observation_mode = args.mode
             model.training_test_cost = args.test_cost
             model.training_switch_cost = args.switch_cost

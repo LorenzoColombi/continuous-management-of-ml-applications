@@ -86,3 +86,38 @@ The no-uncertainty results vary substantially across training seeds. Fairness is
 ## Original work
 
 This fork builds on *Continuous Management of Machine Learning-Based Application Behavior* by Marco Anisetti, Claudio A. Ardagna, Nicola Bena, Ernesto Damiani and Paolo G. Panero. The original implementation, citation and acknowledgements are preserved with the paper artifacts. [Original implementation and attribution](paper/README.md) · [Paper](https://arxiv.org/abs/2311.12686)
+
+## Ablation figures
+
+The fairness plot uses the saved per-stream results. Dots show training seeds and diamonds show their mean. The training reward plot uses Stable-Baselines3's rolling mean episode return divided by the 2,000 requests per episode. Lines show the mean across seeds and bands show the minimum and maximum. Training reward charges 2 per effective switch, while the evaluation table charges 0.1.
+
+![Production fairness by configuration and training seed](results/ablations/figures/production_fairness.png)
+
+![Training reward by configuration](results/ablations/figures/training_reward.png)
+
+The time-series view shows the abrupt evaluation scenario, which changes from Bridgeport CC to Manson YI at request 4,001. Each line is a trailing 200-request average of binary production fairness outcomes. PPO averages nine runs per configuration (three training seeds and three stream draws). DMVW-Mem and Keep average the same three stream draws. Keep serves the initial model throughout.
+
+![Production fairness over time around the abrupt shift](results/ablations/figures/production_fairness_over_time.png)
+
+The binary outcomes are available in [the per-step archive](results/ablations/figures/production_fairness_per_step.npz), with one row per run and one column per request. Regenerate the plot using the reference and ablation checkpoints.
+
+```sh
+.venv/bin/python -m switching.plot_fairness_over_time --baseline-dir output/controlled_shifts/checkpoints
+```
+
+
+Install Matplotlib in the experiment environment and run:
+
+```sh
+.venv/bin/python -m pip install matplotlib
+.venv/bin/python -m switching.plot_ablations
+```
+
+To regenerate the training plot, train each mode with CSV logging in its own directory, then pass the parent directory to the plotter.
+
+```sh
+for mode in baseline no_uncertainty monitor_active; do
+  .venv/bin/python -m switching.train --mode "$mode" --checkpoint-dir "output/plot_runs/$mode"
+done
+.venv/bin/python -m switching.plot_ablations --training-root output/plot_runs
+```

@@ -23,7 +23,7 @@ def score(stream, initial, deployed, tests):
                 tests=tests, changes=changes, test_rate=tests/n, switches_per_1000=1000*changes/n)
 
 
-def evaluate_ppo(model, cases, deterministic=False):
+def evaluate_ppo(model, cases, deterministic=False, *, fairness_traces=None):
     envs = [SwitchingEnv(lambda rng, case=case: case, mode=getattr(model, "observation_mode", "baseline")) for case in cases]
     states = [env.reset()[0] for env in envs]
     deployed = [np.empty(len(stream), dtype=int) for stream, _ in cases]
@@ -41,6 +41,9 @@ def evaluate_ppo(model, cases, deterministic=False):
                 continuing.append(i)
         alive = continuing
         t += 1
+    if fairness_traces is not None:
+        fairness_traces.extend(stream[np.arange(len(stream)), path]
+                               for (stream, _), path in zip(cases, deployed))
     return [score(*case, path, count) for case, path, count in zip(cases, deployed, tests)]
 
 
